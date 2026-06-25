@@ -1,0 +1,30 @@
+# Render.com service definition
+# Docs: https://render.com/docs/blueprint-spec
+# Deploy steps:
+#   1. Push this whole folder to a GitHub repo
+#   2. In Render dashboard: New -> Blueprint -> pick the repo
+#   3. Render will read this file and create the service automatically
+
+services:
+  - type: web
+    name: cryzen-comp
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_TOKEN
+        sync: false   # set this manually in Render dashboard after deploy
+      - key: NODE_VERSION
+        value: 20
+    disk:
+      name: cryzen-comp-data
+      # Must match where db.js writes (path.join(__dirname, 'data'))
+      # Render rootDir is "server" so runtime cwd is /opt/render/project/src/server
+      mountPath: /opt/render/project/src/server/data
+      sizeGB: 1       # free tier max

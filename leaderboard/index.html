@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cryzen Comp — Competitive Leaderboard</title>
+  <meta name="description" content="Cryzen Comp — fan-made competitive ranking system for cryzen.io. Bronze, Silver, Gold, Champ tiers with season leaderboards, player profiles, and match history." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path d="M12 2 L22 7 V17 L12 22 L2 17 V7 Z" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+          <path d="M12 6 L18 9 V15 L12 18 L6 15 V9 Z" fill="url(#g)" opacity="0.85"/>
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7c5cff"/>
+              <stop offset="100%" stop-color="#4ad6ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>CRYZEN <span>COMP</span></h1>
+        <p>Fan-made competitive ranking system for cryzen.io</p>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-pill" id="server-status">
+        <span class="dot"></span><span class="lbl">Connecting…</span>
+      </div>
+      <div class="season-pill" id="season-pill" hidden>
+        <span id="season-name">—</span>
+        <span class="sep">·</span>
+        <span id="season-ends">ends —</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero stats -->
+  <section class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-label">Total Players</div>
+      <div class="stat-value" id="stat-players">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Matches Tracked</div>
+      <div class="stat-value" id="stat-matches">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Kills This Season</div>
+      <div class="stat-value" id="stat-kills">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Top Rank</div>
+      <div class="stat-value" id="stat-top">—</div>
+    </div>
+  </section>
+
+  <!-- Rank ladder -->
+  <section class="rank-ladder">
+    <div class="section-head">
+      <h2>Rank Ladder</h2>
+      <p>Climb from Bronze to Champ. Wins give the most points, kills give a small boost, headshots grant bonus points.</p>
+    </div>
+    <div class="ladder-grid" id="ladder-grid"><!-- JS fills this --></div>
+  </section>
+
+  <!-- Leaderboard + sidebar -->
+  <section class="main-grid">
+    <div class="leaderboard-card">
+      <div class="card-head">
+        <h2>Season Leaderboard</h2>
+        <div class="search">
+          <input type="search" id="search-input" placeholder="Search player…" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="lb-table" id="lb-table">
+          <thead>
+            <tr>
+              <th class="rank-col">#</th>
+              <th>Player</th>
+              <th>Rank</th>
+              <th class="num">Points</th>
+              <th class="num">Kills</th>
+              <th class="num">HS</th>
+              <th class="num">Wins</th>
+              <th class="num">Matches</th>
+              <th class="num">K/D</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body">
+            <tr><td colspan="9" class="empty">Loading leaderboard…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h3>Recent Activity</h3>
+        <ul class="events" id="events-list"><li class="empty">No events yet</li></ul>
+      </div>
+      <div class="card points-card">
+        <h3>How Points Work</h3>
+        <ul class="points-list">
+          <li><span class="pts">+100</span> Match Win</li>
+          <li><span class="pts">+25</span> Headshot Kill <small>(10 + 15 bonus)</small></li>
+          <li><span class="pts">+10</span> Regular Kill</li>
+          <li><span class="pts">+5</span> Assist</li>
+          <li><span class="pts">+5</span> Match Played</li>
+          <li><span class="pts">+25</span> MVP</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Profile modal -->
+  <div class="modal-backdrop" id="profile-backdrop" hidden>
+    <div class="modal" id="profile-modal">
+      <button class="modal-close" id="profile-close" aria-label="Close">×</button>
+      <div id="profile-content"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>
+      <strong>Cryzen Comp</strong> · Unofficial fan project · Not affiliated with cryzen.io
+    </div>
+    <div class="footer-links">
+      <a href="#" id="footer-api">API</a>
+      <a href="#" id="footer-source">Source</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

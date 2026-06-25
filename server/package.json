@@ -1,0 +1,19 @@
+{
+  "name": "cryzen-comp-server",
+  "version": "1.0.0",
+  "description": "Cryzen Comp - Competitive ranking system backend for cryzen.io (WSS + REST + leaderboard)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  },
+  "keywords": ["cryzen", "competitive", "rank", "leaderboard", "wss"],
+  "license": "MIT"
+}
